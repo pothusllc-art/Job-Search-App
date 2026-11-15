@@ -1,0 +1,9 @@
+{
+  "name": "@jobapp/ats",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@jobapp/core": "*" },
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}
