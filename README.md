@@ -2,8 +2,8 @@
 
 Subscription job search web app: direct-source jobs, lanes, wildcard search, fit scoring and bulk apply.
 
-- Requirements: https://claude.ai/artifact/CPh7XUuo4Jdqw33GQaeDKh
-- Technical design: https://claude.ai/artifact/8FwU8P5baKg1C6NzeNeExw
+- Requirements: 
+- Technical design: 
 
 ## Layout
 
