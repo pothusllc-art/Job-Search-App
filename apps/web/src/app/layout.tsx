@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Job Search",
-  description: "Local test build",
+  title: "Rolewave | Job Search",
+  description: "Find US openings by role, skills and location",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

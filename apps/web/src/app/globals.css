@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink:#171f37; --muted:#616b80; --accent:#354ee8; --line:#e1e5ef;
+  --paper:white; --canvas:#f7f8fc; --hero:#e9eeff; --soft:#f1f4fa;
+  --green:#096849; --mint:#e7f8f0;
 }
+body {background:var(--canvas); color:var(--ink); font:14px/1.5 var(--font-geist-sans),sans-serif}
+[hidden]{display:none!important}
+button,select{cursor:pointer}
+button,a{transition:color .17s,background .17s}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #8195ff;outline-offset:3px}
+.lucide{width:17px;height:17px;flex:none;stroke-width:1.8}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.brand,nav,button,.region,.modes,form,fieldset,label,.summary,.company,.location,.tags,.tags span,.skills,footer,footer a,time{display:flex;align-items:center;gap:8px}
+.top{height:76px;gap:60px}
+.brand{font-weight:780;font-size:23px;letter-spacing:-1px}
+.brand svg{width:34px;height:34px;color:var(--accent);stroke-width:3}
+nav{height:100%;gap:28px}
+nav button{height:100%;border-block:3px solid transparent;color:var(--muted);font-weight:560}
+nav button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.region{margin-left:auto;color:var(--muted);font-size:13px}
+main{padding:32px 0 80px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:var(--hero);padding:32px 36px 36px;border-radius:24px}
+.art{position:absolute;z-index:-1;right:-5%;top:-18%;width:55%;color:#6681fc;opacity:.64;mask-image:linear-gradient(to right,transparent,#000 40%)}
+h1{font-size:clamp(34px,4vw,52px);font-weight:680;line-height:1.15;letter-spacing:-.055em}
+em{color:var(--accent);font-style:normal}
+.modes{margin:26px 0 13px;gap:20px}
+.modes button{font-weight:600;color:var(--muted);font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+.modes button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+form{padding:9px;border-radius:15px;background:var(--paper);box-shadow:0 4px 15px #20368a0d}
+fieldset, label{flex:1;min-width:0;gap:0}
+label{padding:5px 14px;gap:10px;color:var(--muted)}
+label+label{border-left:1px solid var(--line)}
+label:focus-within{color:var(--accent)}
+input,select{color:var(--ink);width:100%;min-width:0;outline:none!important;appearance:none}
+select{padding-right:16px}
+option{background:var(--paper)}
+input::placeholder{color:var(--muted)}
+.chevron{margin-left:-26px;pointer-events:none}
+.primary{border-radius:10px;background:#354ee8;color:white;padding:14px 22px;justify-content:center;font-weight:600}
+.primary:hover{background:#233bc8;color:white}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.examples button{background:var(--paper);padding:6px 10px;border-radius:8px;font-size:12px}
+.summary{justify-content:space-between;margin:30px 0 16px;flex-wrap:wrap}
+h2{font-size:23px;font-weight:650;letter-spacing:-.04em}
+h2 span{vertical-align:middle;font-size:13px;padding:3px 9px;background:var(--hero);color:var(--accent);margin-left:10px;border-radius:20px;letter-spacing:0}
+p,.location,time,footer{color:var(--muted);font-size:13px}
+.warning{margin:-6px 0 12px}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.job,.skeleton,.empty{background:var(--paper);border-radius:19px;border:1px solid var(--line);padding:23px 25px;box-shadow:0 2px 5px #1a264604}
+.job{display:flex;flex-direction:column;overflow-wrap:anywhere;transition:border-color .2s,box-shadow .2s}
+.job:hover{border-color:#a8b6fc;box-shadow:0 6px 18px #20368a0c}
+.company{gap:12px}
+.company strong{font-size:15px;font-weight:620}
+.company p{font-size:12px}
+.mark,.bookmark{display:grid;place-items:center;flex:none;border-radius:12px}
+.mark{width:44px;height:44px;background:#232537;color:white;font-size:25px;font-weight:780}
+[data-company=Stripe]{background:#645aff}
+[data-company=Ramp]{background:#ccf75b;color:#172b0b}
+[data-company=Salesforce]{background:#007eba}
+[data-company=NVIDIA]{background:#183821;color:#a7ec45}
+[data-company=Adobe],[data-company=Target]{background:#e52725}
+.bookmark{margin-left:auto;border:1px solid var(--line);width:38px;height:38px;color:var(--muted)}
+.bookmark:hover,.bookmark[aria-pressed=true]{background:var(--hero);color:var(--accent)}
+.bookmark svg{width:19px;height:19px}
+h3{font-size:21px;font-weight:640;line-height:1.28;letter-spacing:-.03em;margin:19px 0 8px}
+.location{align-items:baseline;font-size:14px}
+.location svg{align-self:flex-start;margin-top:2px}
+.location button{display:inline;color:var(--accent);font-weight:550;margin-left:7px;font-size:13px}
+.tags{flex-wrap:wrap;margin-top:16px}
+.tags:empty{display:none}
+.tags span{background:var(--soft);font-size:12px;font-weight:550;gap:6px;border-radius:7px;padding:5px 9px;text-transform:capitalize}
+.tags svg,footer svg,.skills svg{width:15px;height:15px}
+.tags .pay{background:var(--mint);color:var(--green);text-transform:none}
+.tags .match{background:var(--hero);color:var(--accent);text-transform:none}
+.skills{margin-top:10px}
+.job:before{content:"";order:1;flex:1;min-height:21px}
+footer{order:2;border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
+footer a{font-size:14px;font-weight:620;color:var(--accent);gap:5px}
+footer a:hover{text-decoration:underline}
+.saved p{margin:12px 0 24px}
+.empty{text-align:center;padding:56px 16px}
+.empty>*{margin:12px auto}
+.skeleton{margin-top:12px}
+.skeleton i{display:block;border-radius:8px;width:35%;height:28px;background:var(--soft);margin-bottom:24px}
+.skeleton i+i{width:75%}
+.skeleton i:last-child{width:55%;height:16px}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@media(max-width:1040px){
+  form,fieldset{display:grid;grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr}
+  label{padding:11px}
+  label:nth-child(3){border:0}
+  .hero{padding:26px}
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media(max-width:740px){
+  .top{gap:10px;justify-content:space-between;height:64px}
+  nav{gap:16px}
+  nav button{font-size:13px}
+  .region,nav svg.lucide{display:none}
+  .brand{font-size:20px;gap:5px}
+  .brand svg{width:26px}
+  main{padding-top:16px}
+  .hero{padding:20px 14px 14px;border-radius:18px}
+  .art{right:-18%;top:0;opacity:.28}
+  h1{font-size:clamp(27px,7vw,38px)}
+  .modes{margin:17px 0 10px;gap:15px}
+  .modes button{font-size:13px}
+  .jobs{grid-template-columns:minmax(0,1fr);gap:13px}
+  .job{padding:18px}
+  .summary{margin:21px 0 13px;gap:3px}
+  h2{font-size:21px}
+  input,select{font-size:16px}
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media(max-width:540px){
+  fieldset{grid-template-columns:minmax(0,1fr)}
+  label+label,label:nth-child(3){border:0;border-top:1px solid var(--line)}
+  label{padding:10px 8px}
+  .summary p{width:100%}
+  form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#f2f4ff;--muted:#bac3d9;--accent:#a3b4ff;--line:#323d55;--canvas:#101523;--paper:#192136;--hero:#222f56;--soft:#273149;--green:#83e6c6;--mint:#163c39;color-scheme:dark}
 }
